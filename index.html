@@ -3,814 +3,765 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فروش تبلیغات دراگن استیو | Dragon Steve</title>
 <meta name="description" content="تعرفه و ثبت سفارش تبلیغات دراگن استیو">
-
 <style>
 :root{
- --bg:#08090d;
- --panel:#11131a;
- --line:#2b2f3b;
- --text:#f7f8fb;
- --muted:#aeb4c2;
- --accent:#ffb000;
- --accent2:#ff6a00;
+--bg:#090b10;--panel:#151922;--text:#fff;
+--muted:#aab2c0;--line:#303746;
+--accent:#ffad00;--orange:#ff6900;
+}
+body.light{
+--bg:#f2f3f7;--panel:#fff;--text:#171923;
+--muted:#626979;--line:#d8dbe3;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- color:var(--text);
- background:radial-gradient(circle at 20% 0%,#ffb00018,transparent 30%),var(--bg);
- min-height:100vh;
-}
-body[data-theme="light"]{
- --bg:#f3f5f9;
- --panel:#fff;
- --line:#d8deea;
- --text:#202536;
- --muted:#626b7c;
- background:var(--bg);
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-.wrap{max-width:1100px;margin:auto;padding:28px 16px 50px}
-.hero,.card,.stat{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:20px;
- padding:18px;
-}
+.wrap{max-width:1100px;margin:auto;padding:25px 15px 45px}
 .hero{
- background:linear-gradient(135deg,#ffb00026,#ff6a000d);
- border-color:#ffb00055;
- padding:30px;
+padding:30px;border-radius:24px;
+background:linear-gradient(130deg,#382300,#17120b,#311500);
+border:1px solid #a66b00;
 }
 .dragon{font-size:55px}
-h1{font-size:32px;margin:12px 0}
-h2{margin:0 0 10px}
-h3{margin:0 0 10px}
+h1{font-size:29px}
 .sub{color:var(--muted);line-height:2}
-.stats,.grid,.reviews-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:14px;
- margin-top:18px;
+.stats,.grid,.reviews{
+display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
 }
-.stat b{
- display:block;
- font-size:25px;
- color:var(--accent);
- margin-bottom:7px;
+.stat,.card{
+background:var(--panel);border:1px solid var(--line);
+padding:18px;border-radius:18px;
 }
-.tabs,.actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin:22px 0;
-}
-.tab,.secondary,.admin-btn,.theme-btn{
- background:var(--panel);
- color:var(--text);
- border:1px solid var(--line);
- padding:13px 16px;
- border-radius:13px;
- font-weight:bold;
+.stat b{display:block;color:var(--accent);font-size:25px}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.tab,.secondary,.admin-btn{
+padding:12px 15px;border-radius:12px;
+border:1px solid var(--line);background:var(--panel);
+color:var(--text);font-weight:bold;
 }
 .tab.active,.buy{
- background:linear-gradient(135deg,var(--accent),var(--accent2));
- color:#211405;
- border:0;
+background:linear-gradient(120deg,var(--accent),var(--orange));
+color:#17100a;border:0;
 }
-.buy{
- width:100%;
- padding:14px;
- border-radius:13px;
- font-weight:900;
- margin-top:12px;
-}
-.price{
- font-size:28px;
- font-weight:900;
- color:var(--accent);
- margin:12px 0;
-}
-.price small{font-size:13px;color:var(--muted)}
-.tag{
- display:inline-block;
- background:#ffb00020;
- border:1px solid #ffb00055;
- color:#ffcb55;
- border-radius:20px;
- padding:6px 12px;
- font-size:12px;
-}
-.features{
- color:var(--muted);
- line-height:2.2;
- padding-right:20px;
-}
+.buy{width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:12px}
+.price{font-size:27px;color:var(--accent);font-weight:bold}
+.tag{color:var(--accent);font-size:13px}
+.features{color:var(--muted);line-height:2}
 .section{margin-top:25px}
 .hidden{display:none!important}
-.note,.paybox,.success{
- padding:15px;
- border-radius:14px;
- background:#46d48312;
- border:1px solid #46d48340;
- line-height:2;
- margin-top:15px;
+.note{
+padding:15px;background:var(--panel);
+border:1px solid var(--line);border-radius:14px;
+margin-top:15px;line-height:2.2;
 }
-.form,.review-form{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
- margin-top:18px;
-}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field{display:flex;flex-direction:column;gap:8px}
+.full{grid-column:1/-1}
 label{font-size:13px;color:var(--muted)}
 input,select,textarea{
- width:100%;
- background:var(--bg);
- color:var(--text);
- border:1px solid var(--line);
- border-radius:12px;
- padding:13px;
- font-family:inherit;
+padding:13px;border-radius:11px;
+border:1px solid var(--line);
+background:var(--bg);color:var(--text);width:100%;
 }
 textarea{min-height:110px}
-.full{grid-column:1/-1}
-.success{display:none;color:#55d68c}
-.footer{
- text-align:center;
- color:var(--muted);
- font-size:12px;
- line-height:2.5;
- margin-top:30px;
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.success{
+display:none;padding:13px;border-radius:12px;
+background:#12472d;color:#baffd2;margin-top:12px;line-height:2;
 }
-.topbar{
- position:fixed;
- top:12px;
- left:12px;
- z-index:1000;
- display:flex;
- gap:8px;
+.footer{text-align:center;color:var(--muted);margin-top:35px;line-height:2.2}
+.topbar{position:fixed;top:12px;left:12px;z-index:1000;display:flex;gap:8px}
+.menu-btn,.theme-btn{
+background:#c91c25;color:white;border:0;
+border-radius:12px;padding:13px;font-size:20px;
 }
-.menu-btn{
- width:48px;height:48px;
- background:#d71920;
- border:0;border-radius:13px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:5px;
-}
-.menu-btn span{width:24px;height:3px;background:white}
 .side-menu{
- position:fixed;
- top:68px;left:12px;
- z-index:999;
- width:230px;
- padding:12px;
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;
- display:none;
+display:none;position:fixed;top:65px;left:12px;
+z-index:1001;background:var(--panel);
+border:1px solid var(--line);border-radius:15px;
+padding:12px;width:230px;
 }
-.side-menu.open{display:block}
+.side-menu.open{display:grid;gap:9px}
 .menu-item{
- width:100%;
- padding:13px;
- margin-top:7px;
- background:var(--bg);
- color:var(--text);
- border:1px solid var(--line);
- border-radius:11px;
- text-align:right;
+padding:12px;border:1px solid var(--line);
+border-radius:10px;background:var(--bg);
+color:var(--text);text-align:right;
 }
 .overlay{
- position:fixed;
- inset:0;
- z-index:1100;
- background:#000b;
- display:none;
- align-items:center;
- justify-content:center;
- padding:15px;
+display:none;position:fixed;inset:0;z-index:1100;
+background:#000b;align-items:center;justify-content:center;padding:12px;
 }
 .overlay.open{display:flex}
 .modal{
- width:min(950px,100%);
- max-height:90vh;
- overflow:auto;
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:20px;
- padding:18px;
+background:var(--bg);color:var(--text);
+border:1px solid var(--line);border-radius:18px;
+padding:18px;width:min(950px,100%);
+max-height:90vh;overflow:auto;
 }
-.admin-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
-}
-.orders-table{
- width:100%;
- border-collapse:collapse;
- min-width:650px;
-}
-.orders-table th,.orders-table td{
- padding:12px;
- border-bottom:1px solid var(--line);
- text-align:right;
-}
-.orders-wrap{overflow-x:auto}
 .review-card{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;
- padding:13px;
+background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:13px;overflow:hidden;
 }
-.review-photo{
- width:100%;
- max-height:350px;
- object-fit:contain;
- border-radius:12px;
+.review-card img{width:100%;max-height:300px;object-fit:contain}
+.review-text{line-height:2;white-space:pre-wrap}
+.review-admin{
+display:flex;justify-content:space-between;gap:10px;
+align-items:center;padding:12px;border-bottom:1px solid var(--line);
 }
-.review-text{white-space:pre-wrap;line-height:2}
-.review-preview{
- max-width:100%;
- max-height:200px;
- display:none;
+table{width:100%;border-collapse:collapse;min-width:650px}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+.table-wrap{overflow:auto}
+.donate{
+display:block;text-align:center;
+background:linear-gradient(120deg,#16a05a,#087b42);
+color:white;padding:14px;border-radius:12px;
+font-weight:bold;margin:12px 0;
 }
-.channel-ad{
- text-align:center;
- padding:20px;
- border:1px solid #ffb00055;
- border-radius:18px;
- margin-bottom:20px;
- background:#ffb00012;
-}
-.channel-ad a{
- display:inline-block;
- padding:12px 18px;
- border-radius:12px;
- background:linear-gradient(135deg,var(--accent),var(--accent2));
- color:#211405;
- font-weight:bold;
-}
-@media(max-width:700px){
- .stats,.grid,.reviews-grid,.form,.review-form{
-  grid-template-columns:1fr;
- }
- .hero{padding:20px}
- h1{font-size:26px}
- .topbar{top:8px;left:8px}
+@media(max-width:650px){
+.stats,.grid,.reviews,.form{grid-template-columns:1fr}
+.hero{padding:20px}h1{font-size:24px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="topbar">
- <button class="menu-btn" id="menuBtn" aria-label="منو">
-  <span></span><span></span><span></span>
- </button>
- <button class="theme-btn" id="themeBtn">🌞 حالت روشن</button>
+<button class="menu-btn" id="menuBtn">☰</button>
+<button class="theme-btn" id="themeBtn">☀️</button>
 </div>
 
 <div class="side-menu" id="sideMenu">
- <b>⚙️ منوی مدیریت</b>
- <button class="menu-item" id="openPurchases">🧾 خریدها و سفارش‌ها</button>
- <button class="menu-item" id="openReviews">⭐ مدیریت رضایت‌ها</button>
-</div>
-
-<!-- ورود مدیریت -->
-<div class="overlay" id="passwordOverlay">
- <div class="modal" style="max-width:400px">
-  <h3>🔐 ورود به مدیریت</h3>
-  <input type="password" id="adminPassword" placeholder="رمز مدیریت">
-  <p id="passwordError" style="color:#ff7777"></p>
-  <button class="buy" id="loginAdmin">ورود</button>
-  <button class="secondary" id="closePassword">بستن</button>
- </div>
-</div>
-
-<!-- مدیریت رضایت ها -->
-<div class="overlay" id="reviewsOverlay">
- <div class="modal">
-  <div class="admin-head">
-   <h2>⭐ مدیریت رضایت‌ها</h2>
-   <button class="secondary" id="closeReviews">بستن ✕</button>
-  </div>
-
-  <form id="reviewForm" class="review-form">
-   <div class="field">
-    <label>نام یا آیدی خریدار</label>
-    <input id="reviewName" required placeholder="@username">
-   </div>
-
-   <div class="field">
-    <label>عکس رضایت</label>
-    <input id="reviewImage" type="file" accept="image/*" required>
-   </div>
-
-   <div class="field full">
-    <label>متن رضایت</label>
-    <textarea id="reviewText" required></textarea>
-   </div>
-
-   <img id="reviewPreview" class="review-preview full" alt="پیش‌نمایش">
-   <button class="buy full" type="submit">انتشار رضایت</button>
-  </form>
-
-  <h3 class="section">رضایت‌های ثبت‌شده</h3>
-  <div id="reviewAdminList" class="reviews-grid"></div>
- </div>
-</div>
-
-<!-- مدیریت سفارش ها -->
-<div class="overlay" id="ordersOverlay">
- <div class="modal">
-  <div class="admin-head">
-   <h2>🧾 سفارش‌ها</h2>
-   <div class="actions">
-    <button class="admin-btn" id="exportOrders">خروجی JSON</button>
-    <button class="admin-btn" id="clearOrders">حذف همه</button>
-    <button class="admin-btn" id="closeOrders">بستن</button>
-   </div>
-  </div>
-
-  <div class="stats">
-   <div class="stat"><b id="orderCount">۰</b>تعداد سفارش</div>
-   <div class="stat"><b id="orderTotal">۰</b>مجموع مبالغ</div>
-   <div class="stat"><b id="lastOrder">—</b>آخرین سفارش</div>
-  </div>
-
-  <div class="orders-wrap">
-   <table class="orders-table">
-    <thead>
-     <tr>
-      <th>ردیف</th>
-      <th>زمان</th>
-      <th>تبلیغ</th>
-      <th>مبلغ</th>
-      <th>آیدی</th>
-      <th>جزئیات</th>
-     </tr>
-    </thead>
-    <tbody id="ordersBody"></tbody>
-   </table>
-  </div>
- </div>
+<b>⚙️ مدیریت دراگن استیو</b>
+<button class="menu-item" id="openPurchases">🧾 سفارش‌ها</button>
+<button class="menu-item" id="openReviews">⭐ مدیریت رضایت‌ها</button>
 </div>
 
 <div class="wrap">
 
- <div class="channel-ad">
-  <h2>🐉 کانال رسمی دراگن استیو</h2>
-  <p class="sub">مودهای ماینکرافت، اخبار و مطالب جذاب دنیای بازی</p>
-  <a href="https://rubika.ir/ARIA22626" target="_blank" rel="noopener">
-   🚀 عضویت در کانال روبیکا
-  </a>
- </div>
+<section class="hero">
+<div class="dragon">🔥🐉</div>
+<h1>دراگن استیو | Dragon Steve</h1>
+<div class="sub">فروش تبلیغات روبیکا با تعرفه‌های ویژه و عادی</div>
+<div class="stats">
+<div class="stat"><b>+400K</b>پیوی ویژه</div>
+<div class="stat"><b>+60K</b>گروه ویژه</div>
+<div class="stat"><b>24/7</b>ثبت سفارش</div>
+</div>
+</section>
 
- <section class="hero">
-  <div class="dragon">🔥🐉</div>
-  <h1>دراگن استیو | Dragon Steve</h1>
-  <p class="sub">فروش تبلیغات در روبیکا با تعرفه‌های ویژه و عادی</p>
+<div class="tabs">
+<button class="tab active" data-tab="special">⭐ تبلیغات ویژه</button>
+<button class="tab" data-tab="normal">📢 تبلیغات عادی</button>
+<button class="tab" data-tab="order">🧾 ثبت سفارش</button>
+<button class="tab" data-tab="reviews">💬 رضایت خریداران</button>
+</div>
 
-  <div class="stats">
-   <div class="stat"><b>+400K</b>پیوی ویژه</div>
-   <div class="stat"><b>+60K</b>گروه ویژه</div>
-   <div class="stat"><b>24/7</b>ثبت سفارش آنلاین</div>
-  </div>
- </section>
+<section id="special" class="section">
+<h2>⭐ تبلیغات ویژه</h2>
+<div class="grid">
 
- <div class="tabs">
-  <button class="tab active" data-tab="special">⭐ تبلیغات ویژه</button>
-  <button class="tab" data-tab="normal">📢 تبلیغات عادی</button>
-  <button class="tab" data-tab="order">🧾 ثبت سفارش</button>
-  <button class="tab" data-tab="reviews">💬 رضایت خریداران</button>
- </div>
+<div class="card">
+<span class="tag">پیوی ویژه</span>
+<h3>+۴۰۰ هزار پیوی</h3>
+<div class="price">۸۰٬۰۰۰ تومان</div>
+<ul class="features">
+<li>تبلیغ در پیوی کاربران</li>
+<li>هماهنگی زمان انتشار</li>
+</ul>
+<button class="buy" data-plan="تبلیغات ویژه پیوی +۴۰۰K">خرید و ثبت سفارش</button>
+</div>
 
- <!-- تبلیغات ویژه -->
- <section id="special" class="section">
-  <h2>⭐ تبلیغات ویژه</h2>
-  <p class="sub">بسته‌های ویژه برای دیده‌شدن گسترده‌تر</p>
+<div class="card">
+<span class="tag">گروه ویژه</span>
+<h3>+۶۰ هزار گروه</h3>
+<div class="price">۱۰۰٬۰۰۰ تومان</div>
+<ul class="features">
+<li>تبلیغ در گروه‌ها</li>
+<li>هماهنگی زمان انتشار</li>
+</ul>
+<button class="buy" data-plan="تبلیغات ویژه گروه +۶۰K">خرید و ثبت سفارش</button>
+</div>
 
-  <div class="grid">
+<div class="card">
+<span class="tag">بسته ترکیبی</span>
+<h3>پیوی + گروه</h3>
+<div class="price">۱۷۰٬۰۰۰ تومان</div>
+<ul class="features">
+<li>پیوی ویژه +۴۰۰K</li>
+<li>گروه ویژه +۶۰K</li>
+</ul>
+<button class="buy" data-plan="تبلیغات ویژه ترکیبی">خرید و ثبت سفارش</button>
+</div>
 
-   <article class="card">
-    <span class="tag">پیوی ویژه</span>
-    <h3>+۴۰۰ هزار پیوی</h3>
-    <div class="price">۸۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>تبلیغ در پیوی کاربران</li>
-     <li>بازه انتشار طبق هماهنگی</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات ویژه پیوی +۴۰۰K" data-price="80000">خرید و ثبت سفارش</button>
-   </article>
+</div>
+<div class="note">
+برای هماهنگی تبلیغات ویژه به <b>@DragonStev</b> در روبیکا پیام دهید.
+</div>
+</section>
 
-   <article class="card">
-    <span class="tag">گروه ویژه</span>
-    <h3>+۶۰ هزار گروه</h3>
-    <div class="price">۱۰۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>تبلیغ در گروه‌های موجود در شبکه</li>
-     <li>بازه انتشار طبق هماهنگی</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات ویژه گروه +۶۰K" data-price="100000">خرید و ثبت سفارش</button>
-   </article>
+<section id="normal" class="section hidden">
+<h2>📢 تبلیغات عادی</h2>
+<div class="grid">
 
-   <article class="card">
-    <span class="tag">بسته ترکیبی</span>
-    <h3>پیوی + گروه</h3>
-    <div class="price">۱۷۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>پیوی ویژه +۴۰۰K</li>
-     <li>گروه ویژه +۶۰K</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات ویژه ترکیبی" data-price="170000">خرید و ثبت سفارش</button>
-   </article>
+<div class="card">
+<h3>تبلیغات پیوی ربات</h3>
+<div class="price">۲۰٬۰۰۰ تومان</div>
+<button class="buy" data-plan="تبلیغات عادی پیوی">ثبت سفارش</button>
+</div>
 
-  </div>
+<div class="card">
+<h3>تبلیغات گروه ربات</h3>
+<div class="price">۱۰٬۰۰۰ تومان</div>
+<button class="buy" data-plan="تبلیغات عادی گروه">ثبت سفارش</button>
+</div>
 
-  <div class="note">
-   برای تبلیغات ویژه به <b>@DragonStev</b> در روبیکا پیام بدهید.
-  </div>
- </section>
+<div class="card">
+<h3>تبلیغ کانال یک روزه</h3>
+<div class="price">۵۰٬۰۰۰ تومان</div>
+<p class="features">۱۲ ساعت سنجاق + یک تبلیغ پیوی</p>
+<button class="buy" data-plan="تبلیغات کانال یک روزه">ثبت سفارش</button>
+</div>
 
- <!-- تبلیغات عادی -->
- <section id="normal" class="section hidden">
-  <h2>📢 تبلیغات عادی</h2>
-  <p class="sub">تعرفه‌های انتشار در پیوی، گروه و کانال</p>
+<div class="card">
+<h3>تبلیغ کانال یک هفته‌ای</h3>
+<div class="price">۱۰۰٬۰۰۰ تومان</div>
+<p class="features">یک روز سنجاق + دو تبلیغ پیوی</p>
+<button class="buy" data-plan="تبلیغات کانال یک هفته‌ای">ثبت سفارش</button>
+</div>
 
-  <div class="grid">
+</div>
+</section>
 
-   <article class="card">
-    <span class="tag">پیوی کاربران ربات</span>
-    <h3>تبلیغ در پیوی</h3>
-    <div class="price">۲۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features"><li>انتشار برای کاربران ربات</li></ul>
-    <button class="buy" data-plan="تبلیغات عادی پیوی کاربران ربات" data-price="20000">ثبت سفارش</button>
-   </article>
+<section id="order" class="section hidden">
+<div class="card">
+<h2>🧾 ثبت سفارش</h2>
+<form id="orderForm" class="form">
 
-   <article class="card">
-    <span class="tag">گروه‌های ربات</span>
-    <h3>تبلیغ در گروه</h3>
-    <div class="price">۱۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features"><li>انتشار در گروه‌های ربات</li></ul>
-    <button class="buy" data-plan="تبلیغات عادی گروه‌های ربات" data-price="10000">ثبت سفارش</button>
-   </article>
+<div class="field">
+<label>نوع تبلیغ</label>
+<select id="plan" required>
+<option value="">انتخاب کنید</option>
+<option data-price="80000">تبلیغات ویژه پیوی +۴۰۰K</option>
+<option data-price="100000">تبلیغات ویژه گروه +۶۰K</option>
+<option data-price="170000">تبلیغات ویژه ترکیبی</option>
+<option data-price="20000">تبلیغات عادی پیوی</option>
+<option data-price="10000">تبلیغات عادی گروه</option>
+<option data-price="50000">تبلیغات کانال یک روزه</option>
+<option data-price="100000">تبلیغات کانال یک هفته‌ای</option>
+</select>
+</div>
 
-   <article class="card">
-    <span class="tag">کانال یک روزه</span>
-    <h3>تبلیغ کانال</h3>
-    <div class="price">۵۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>۱۲ ساعت سنجاق</li>
-     <li>۱ تبلیغ پیوی</li>
-     <li>مهلت استفاده: یک ماه</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات کانال ۱ روزه" data-price="50000">ثبت سفارش</button>
-   </article>
+<div class="field">
+<label>آیدی روبیکا</label>
+<input id="rubika" placeholder="@username" required>
+</div>
 
-   <article class="card">
-    <span class="tag">کانال یک هفته‌ای</span>
-    <h3>تبلیغ کانال</h3>
-    <div class="price">۱۰۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>یک روز سنجاق</li>
-     <li>۲ تبلیغ پیوی</li>
-     <li>مهلت استفاده: یک ماه</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات کانال ۱ هفته‌ای" data-price="100000">ثبت سفارش</button>
-   </article>
+<div class="field full">
+<label>جزئیات تبلیغ</label>
+<textarea id="details" placeholder="متن تبلیغ و لینک موردنظر..." required></textarea>
+</div>
 
-   <article class="card">
-    <span class="tag">کانال یک ماهه</span>
-    <h3>تبلیغ کانال</h3>
-    <div class="price">۲۰۰٬۰۰۰ <small>تومان</small></div>
-    <ul class="features">
-     <li>یک هفته سنجاق</li>
-     <li>۴ تبلیغ پیوی</li>
-     <li>مهلت استفاده: یک ماه</li>
-    </ul>
-    <button class="buy" data-plan="تبلیغات کانال ۱ ماهه" data-price="200000">ثبت سفارش</button>
-   </article>
+<div class="field full">
+<label>💚 فعال‌سازی پیوی و خصوصی</label>
+<div class="note">
+برای فعال‌سازی پیوی و خصوصی دراگن استیو از لینک دونیت زیر استفاده کنید.
 
-  </div>
- </section>
+<a class="donate"
+href="https://daramet.com/ARIA22626"
+target="_blank" rel="noopener">
+💚 ورود به صفحه دونیت درامِت
+</a>
 
- <!-- ثبت سفارش -->
- <section id="order" class="section hidden">
-  <div class="card">
-   <h2>🧾 ثبت سفارش</h2>
-   <p class="sub">اطلاعات سفارش را وارد کنید. پرداخت مستقیم بانکی فعال نیست.</p>
+<b>⚠️ نکته مهم:</b>
+<br>
+هنگام ثبت دونیت، آیدی روبیکای خودتان را در قسمت پیام بنویسید و درخواست کنید:
 
-   <form id="orderForm" class="form">
+<br>
+<b>«لطفاً پیوی و خصوصی من را فعال کنید.»</b>
 
-    <div class="field">
-     <label>نوع تبلیغ</label>
-     <select id="plan" required>
-      <option value="">انتخاب کنید</option>
-      <option value="تبلیغات ویژه پیوی +۴۰۰K" data-price="80000">ویژه پیوی +۴۰۰K - ۸۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات ویژه گروه +۶۰K" data-price="100000">ویژه گروه +۶۰K - ۱۰۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات ویژه ترکیبی" data-price="170000">ویژه ترکیبی - ۱۷۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات عادی پیوی کاربران ربات" data-price="20000">عادی پیوی - ۲۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات عادی گروه‌های ربات" data-price="10000">عادی گروه - ۱۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات کانال ۱ روزه" data-price="50000">کانال یک روزه - ۵۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات کانال ۱ هفته‌ای" data-price="100000">کانال یک هفته‌ای - ۱۰۰٬۰۰۰ تومان</option>
-      <option value="تبلیغات کانال ۱ ماهه" data-price="200000">کانال یک ماهه - ۲۰۰٬۰۰۰ تومان</option>
-     </select>
-    </div>
+<br>
+بعد از ثبت دونیت، برای هماهنگی به آیدی زیر پیام دهید:
 
-    <div class="field">
-     <label>آیدی روبیکا</label>
-     <input id="rubika" placeholder="@username" required>
-    </div>
+<br>
+<b>@DragonStev</b>
+</div>
+</div>
 
-    <div class="field full">
-     <label>جزئیات تبلیغ</label>
-     <textarea id="details" placeholder="متن تبلیغ، لینک و توضیحات لازم را بنویسید." required></textarea>
-    </div>
+<div class="field full">
+<label>
+<input type="checkbox" id="confirm" style="width:auto" required>
+اطلاعات سفارش را تأیید می‌کنم.
+</label>
+</div>
 
-    <div class="paybox full">
-     <b>💳 هماهنگی پرداخت</b>
-     <p>برای دریافت روش پرداخت با مدیریت هماهنگ کنید.</p>
-     <a href="https://rubika.ir/DragonStev" target="_blank" rel="noopener">@DragonStev</a>
-    </div>
+<div class="actions full">
+<button class="buy" type="submit" style="max-width:230px">ثبت سفارش</button>
+<button class="secondary" type="button" id="copyOrder">کپی سفارش</button>
+</div>
 
-    <div class="field full">
-     <label>
-      <input type="checkbox" id="paid" required style="width:auto">
-      اطلاعات سفارش را بررسی کرده‌ام.
-     </label>
-    </div>
+<div class="success full" id="success"></div>
+</form>
+</div>
+</section>
 
-    <div class="actions full">
-     <button class="buy" type="submit">ارسال سفارش</button>
-     <button class="secondary" type="button" id="copyOrder">کپی متن سفارش</button>
-    </div>
+<section id="reviews" class="section hidden">
+<div class="card">
+<h2>💬 رضایت خریداران</h2>
+<div class="sub">رضایت‌های ثبت‌شده توسط مدیریت</div>
+<div id="reviewsGrid" class="reviews"></div>
+</div>
+</section>
 
-    <div id="success" class="success full"></div>
-   </form>
-  </div>
- </section>
+<div class="footer">
+🔥🐉 Dragon Steve
+<br>
+ربات: @GiiNovaBot
+<br>
+کانال روبیکا:
+<a href="https://rubika.ir/ARIA22626">@ARIA22626</a>
+<br>
+مالک: دراگن استیو
+</div>
+</div>
 
- <!-- رضایت خریداران -->
- <section id="reviews" class="section hidden">
-  <div class="card">
-   <h2>💬 رضایت خریداران</h2>
-   <p class="sub">رضایت‌های منتشرشده توسط مدیریت</p>
-   <div id="reviewsGrid" class="reviews-grid"></div>
-  </div>
- </section>
+<div class="overlay" id="passwordOverlay">
+<div class="modal" style="max-width:400px">
+<h3>🔐 ورود مدیریت</h3>
+<input type="password" id="adminPassword" placeholder="رمز مدیریت">
+<p id="passwordError" style="color:red"></p>
+<div class="actions">
+<button class="buy" id="loginAdmin">ورود</button>
+<button class="secondary" id="closePassword">بستن</button>
+</div>
+</div>
+</div>
 
- <div class="footer">
-  🔥🐉 Dragon Steve • @GiiNovaBot<br>
-  برای تبلیغات ویژه: @DragonStev در روبیکا
- </div>
+<div class="overlay" id="ordersOverlay">
+<div class="modal">
+<div class="actions">
+<h2>🧾 سفارش‌ها</h2>
+<button class="secondary" id="closeOrders">بستن ✕</button>
+<button class="secondary" id="exportOrders">خروجی JSON</button>
+<button class="secondary" id="clearOrders">حذف همه</button>
+</div>
+<p>تعداد سفارش‌ها: <b id="orderCount">۰</b></p>
+<p>مجموع مبالغ: <b id="orderTotal">۰ تومان</b></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ردیف</th>
+<th>تاریخ</th>
+<th>نوع تبلیغ</th>
+<th>مبلغ</th>
+<th>آیدی</th>
+<th>جزئیات</th>
+</tr>
+</thead>
+<tbody id="ordersBody"></tbody>
+</table>
+</div>
+</div>
+</div>
 
+<div class="overlay" id="reviewsOverlay">
+<div class="modal">
+<div class="actions">
+<h2>⭐ مدیریت رضایت‌ها</h2>
+<button class="secondary" id="closeReviews">بستن ✕</button>
+<button class="secondary" id="clearReviews">حذف همه</button>
+</div>
+
+<form id="reviewForm" class="form">
+<div class="field">
+<label>نام خریدار</label>
+<input id="reviewName" required>
+</div>
+
+<div class="field">
+<label>عکس رضایت</label>
+<input type="file" id="reviewImage" accept="image/*" required>
+</div>
+
+<div class="field full">
+<label>متن رضایت</label>
+<textarea id="reviewText" required></textarea>
+</div>
+
+<img id="reviewPreview" class="full hidden" style="max-width:250px">
+
+<button class="buy full" type="submit">انتشار رضایت</button>
+</form>
+
+<div id="reviewAdminList"></div>
+</div>
 </div>
 
 <script>
-'use strict';
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('fa-IR')
+.format(Number(n)||0);
 
-const ADMIN_PASSWORD = 'dragon2026';
-let adminAction = '';
-let previewData = '';
+const ORDER_KEY='dragonSteveOrders';
+const REVIEW_KEY='dragonSteveReviews';
+const ADMIN_PASSWORD='ARIA2262609942491300';
 
-function getData(key){
- try{
-  const value = JSON.parse(localStorage.getItem(key) || '[]');
-  return Array.isArray(value) ? value : [];
- }catch(e){
-  return [];
- }
-}
-
-function saveData(key,data){
- localStorage.setItem(key,JSON.stringify(data));
-}
-
-function fmt(n){
- return Number(n || 0).toLocaleString('fa-IR');
-}
-
-/* تم روشن و تاریک */
-function setTheme(theme){
- document.body.dataset.theme=theme;
- $('themeBtn').textContent =
-  theme==='light' ? '🌙 حالت تاریک' : '🌞 حالت روشن';
- try{
-  localStorage.setItem('dragonSteveTheme',theme);
- }catch(e){}
-}
-
-let savedTheme='dark';
+function read(key){
 try{
- savedTheme=localStorage.getItem('dragonSteveTheme') || 'dark';
-}catch(e){}
-setTheme(savedTheme);
-
-$('themeBtn').addEventListener('click',()=>{
- setTheme(
-  document.body.dataset.theme==='dark' ? 'light' : 'dark'
- );
-});
-
-/* منوی مدیریت */
-$('menuBtn').addEventListener('click',()=>{
- $('sideMenu').classList.toggle('open');
-});
-
-document.addEventListener('click',e=>{
- if(
-  !$('sideMenu').contains(e.target) &&
-  !$('menuBtn').contains(e.target)
- ){
-  $('sideMenu').classList.remove('open');
- }
-});
-
-/* تب ها */
-function showTab(id){
- const section=$(id);
- if(!section)return;
-
- document.querySelectorAll('.tab').forEach(btn=>{
-  btn.classList.toggle('active',btn.dataset.tab===id);
- });
-
- ['special','normal','order','reviews'].forEach(name=>{
-  $(name).classList.toggle('hidden',name!==id);
- });
-
- window.scrollTo({top:0,behavior:'smooth'});
+return JSON.parse(localStorage.getItem(key)||'[]');
+}catch(e){
+return [];
+}
 }
 
+function save(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
+
+// تب‌ها
 document.querySelectorAll('.tab').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  showTab(btn.dataset.tab);
- });
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(x=>{
+x.classList.remove('active');
+});
+btn.classList.add('active');
+
+document.querySelectorAll('.wrap .section')
+.forEach(x=>x.classList.add('hidden'));
+
+$(btn.dataset.tab).classList.remove('hidden');
+});
 });
 
-/* انتخاب بسته */
-document.querySelectorAll('[data-plan][data-price]').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  $('plan').value=btn.dataset.plan;
-  showTab('order');
-  $('success').style.display='none';
- });
+// انتخاب بسته
+document.querySelectorAll('.buy[data-plan]').forEach(btn=>{
+btn.addEventListener('click',()=>{
+$('plan').value=btn.dataset.plan;
+document.querySelector('[data-tab="order"]').click();
+window.scrollTo({top:0,behavior:'smooth'});
+});
 });
 
-/* متن سفارش */
+// متن سفارش
 function orderText(){
- const option=$('plan').selectedOptions[0];
- const price=option ? option.dataset.price : '0';
+const option=$('plan').selectedOptions[0];
 
- return `🐉 سفارش تبلیغات دراگن استیو
+return `🐉 سفارش دراگن استیو
 
-نوع تبلیغ: ${$('plan').value}
-مبلغ: ${fmt(price)} تومان
-آیدی روبیکا: ${$('rubika').value}
-جزئیات:
-${$('details').value}`;
+نوع: ${$('plan').value}
+مبلغ: ${fmt(option?.dataset.price)} تومان
+آیدی: ${$('rubika').value}
+توضیحات: ${$('details').value}`;
 }
 
-/* کپی سفارش */
-$('copyOrder').addEventListener('click',async()=>{
- if(
-  !$('plan').value ||
-  !$('rubika').value.trim() ||
-  !$('details').value.trim()
- ){
-  alert('لطفاً ابتدا اطلاعات سفارش را کامل کنید.');
-  return;
- }
+// کپی سفارش
+$('copyOrder').onclick=async()=>{
+try{
+await navigator.clipboard.writeText(orderText());
+alert('متن سفارش کپی شد ✅');
+}catch(e){
+prompt('متن سفارش:',orderText());
+}
+};
 
- const value=orderText();
-
- try{
-  if(navigator.clipboard && window.isSecureContext){
-   await navigator.clipboard.writeText(value);
-  }else{
-   const area=document.createElement('textarea');
-   area.value=value;
-   document.body.appendChild(area);
-   area.select();
-   document.execCommand('copy');
-   area.remove();
-  }
-  alert('متن سفارش کپی شد.');
- }catch(e){
-  alert('کپی خودکار انجام نشد. لطفاً متن را دستی کپی کنید.');
- }
-});
-
-/* ثبت سفارش */
+// ثبت سفارش
 $('orderForm').addEventListener('submit',e=>{
- e.preventDefault();
+e.preventDefault();
 
- const option=$('plan').selectedOptions[0];
- if(!option || !option.dataset.price){
-  alert('نوع تبلیغ را انتخاب کنید.');
-  return;
- }
+const option=$('plan').selectedOptions[0];
+const orders=read(ORDER_KEY);
 
- const order={
-  plan:$('plan').value,
-  price:Number(option.dataset.price),
-  rubika:$('rubika').value.trim(),
-  details:$('details').value.trim(),
-  date:new Date().toLocaleString('fa-IR')
- };
-
- try{
-  const orders=getData('dragonSteveOrders');
-  orders.push(order);
-  saveData('dragonSteveOrders',orders);
-
-  $('success').style.display='block';
-  $('success').textContent=
-   'سفارش در این مرورگر ذخیره شد. برای هماهنگی و ارسال سفارش به مدیریت پیام بدهید.';
- }catch(err){
-  alert('فضای ذخیره‌سازی مرورگر کافی نیست.');
- }
+orders.push({
+id:Date.now(),
+date:new Date().toLocaleString('fa-IR'),
+plan:$('plan').value,
+price:Number(option.dataset.price),
+rubika:$('rubika').value.trim(),
+details:$('details').value
 });
 
-/* ورود مدیریت */
-function openAdmin(action){
- adminAction=action;
- $('passwordError').textContent='';
- $('adminPassword').value='';
- $('passwordOverlay').classList.add('open');
- $('sideMenu').classList.remove('open');
+try{
+save(ORDER_KEY,orders);
+$('success').textContent=
+'✅ سفارش در همین مرورگر ذخیره شد. برای پیگیری به @DragonStev پیام دهید.';
+$('success').style.display='block';
+$('orderForm').reset();
+}catch(e){
+alert('فضای ذخیره‌سازی پر شده است.');
+}
+});
+
+// تم روشن و تاریک
+$('themeBtn').onclick=()=>{
+document.body.classList.toggle('light');
+const light=document.body.classList.contains('light');
+
+localStorage.setItem(
+'dragonSteveTheme',
+light?'light':'dark'
+);
+
+$('themeBtn').textContent=light?'🌙':'☀️';
+};
+
+if(localStorage.getItem('dragonSteveTheme')==='light'){
+document.body.classList.add('light');
+$('themeBtn').textContent='🌙';
 }
 
-$('openPurchases').addEventListener('click',()=>{
- openAdmin('orders');
-});
+// منوی مدیریت
+$('menuBtn').onclick=()=>{
+$('sideMenu').classList.toggle('open');
+};
 
-$('openReviews').addEventListener('click',()=>{
- openAdmin('reviews');
-});
+let adminTarget='orders';
 
-$('closePassword').addEventListener('click',()=>{
- $('passwordOverlay').classList.remove('open');
-});
+function askPassword(target){
+adminTarget=target;
+$('sideMenu').classList.remove('open');
+$('passwordOverlay').classList.add('open');
+$('adminPassword').value='';
+$('passwordError').textContent='';
+}
 
-$('loginAdmin').addEventListener('click',()=>{
- if($('adminPassword').value!==ADMIN_PASSWORD){
-  $('passwordError').textContent='رمز واردشده اشتباه است.';
-  return;
- }
+$('openPurchases').onclick=()=>askPassword('orders');
+$('openReviews').onclick=()=>askPassword('reviews');
 
- $('passwordOverlay').classList.remove('open');
+$('closePassword').onclick=()=>{
+$('passwordOverlay').classList.remove('open');
+};
 
- if(adminAction==='orders'){
-  renderOrders();
-  $('ordersOverlay').classList.add('open');
- }
+$('loginAdmin').onclick=()=>{
+if($('adminPassword').value!==ADMIN_PASSWORD){
+$('passwordError').textContent='رمز اشتباه است!';
+return;
+}
 
- if(adminAction==='reviews'){
-  renderReviewAdmin();
-  $('reviewsOverlay').classList.add('open');
- }
-});
+$('passwordOverlay').classList.remove('open');
 
-$('adminPassword').addEventListener('keydown',e=>{
- if(e.key==='Enter')$('loginAdmin').click();
-});
+if(adminTarget==='orders'){
+renderOrders();
+$('ordersOverlay').classList.add('open');
+}else{
+renderReviews();
+renderAdminReviews();
+$('reviewsOverlay').classList.add('open');
+}
+};
 
-/* نمایش سفارش ها */
+$('adminPassword').onkeydown=e=>{
+if(e.key==='Enter')$('loginAdmin').click();
+};
+
+// نمایش سفارش‌ها
 function renderOrders(){
- const orders=getData('dragonSteveOrders');
- const body=$('ordersBody');
- body.replaceChildren();
+const orders=read(ORDER_KEY).reverse();
+const body=$('ordersBody');
 
- orders.forEach((o,i)=>{
-  const tr=document.createElement('tr');
-  const values=[
-   fmt(i+1),
-   o.date || '',
-   o.plan || '',
-   fmt(o.price)+' تومان',
-   o.rubika || '',
-   o.details || ''
-  ];
+body.innerHTML='';
 
-  values.forEach(value=>{
-   const td=document.createElement('td');
-   td.textContent=value;
-   tr.appendChild(td);
-  });
+$('orderCount').textContent=fmt(orders.length);
 
-  body.appendChild(tr);
- });
+$('orderTotal').textContent=
+fmt(orders.reduce((s,o)=>s+Number(o.price||0),0))
++' تومان';
 
- $('orderCount').textContent=fmt(orders.length);
- $('orderT
+orders.forEach((o,i)=>{
+const tr=document.createElement('tr');
+
+const values=[
+fmt(i+1),
+o.date||'',
+o.plan||'',
+fmt(o.price)+' تومان',
+o.rubika||'',
+o.details||''
+];
+
+values.forEach(value=>{
+const td=document.createElement('td');
+td.textContent=value;
+tr.appendChild(td);
+});
+
+body.appendChild(tr);
+});
+}
+
+$('closeOrders').onclick=()=>{
+$('ordersOverlay').classList.remove('open');
+};
+
+$('clearOrders').onclick=()=>{
+if(confirm('تمام سفارش‌ها حذف شوند؟')){
+localStorage.removeItem(ORDER_KEY);
+renderOrders();
+}
+};
+
+$('exportOrders').onclick=()=>{
+const blob=new Blob(
+[JSON.stringify(read(ORDER_KEY),null,2)],
+{type:'application/json'}
+);
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+
+a.href=url;
+a.download='dragon-steve-orders.json';
+a.click();
+
+URL.revokeObjectURL(url);
+};
+
+// نمایش رضایت‌ها
+function renderReviews(){
+const grid=$('reviewsGrid');
+grid.innerHTML='';
+
+read(REVIEW_KEY).slice().reverse().forEach(r=>{
+const card=document.createElement('div');
+card.className='review-card';
+
+const img=document.createElement('img');
+img.src=r.image;
+img.alt='رضایت خریدار';
+
+const name=document.createElement('h3');
+name.textContent=r.name;
+
+const content=document.createElement('div');
+content.className='review-text';
+content.textContent=r.text;
+
+card.append(img,name,content);
+grid.appendChild(card);
+});
+
+if(!grid.children.length){
+grid.textContent='هنوز رضایتی ثبت نشده است ⭐';
+}
+}
+
+// مدیریت رضایت‌ها
+function renderAdminReviews(){
+const list=$('reviewAdminList');
+list.innerHTML='';
+
+read(REVIEW_KEY).forEach(r=>{
+const item=document.createElement('div');
+item.className='review-admin';
+
+const title=document.createElement('span');
+title.textContent=r.name+' | '+r.text;
+
+const del=document.createElement('button');
+del.className='admin-btn';
+del.textContent='حذف 🗑️';
+
+del.onclick=()=>{
+if(confirm('این رضایت حذف شود؟')){
+save(
+REVIEW_KEY,
+read(REVIEW_KEY).filter(x=>x.id!==r.id)
+);
+renderReviews();
+renderAdminReviews();
+}
+};
+
+item.append(title,del);
+list.appendChild(item);
+});
+}
+
+$('closeReviews').onclick=()=>{
+$('reviewsOverlay').classList.remove('open');
+};
+
+$('clearReviews').onclick=()=>{
+if(confirm('همه رضایت‌ها حذف شوند؟')){
+localStorage.removeItem(REVIEW_KEY);
+renderReviews();
+renderAdminReviews();
+}
+};
+
+// پیش‌نمایش عکس
+$('reviewImage').onchange=e=>{
+const file=e.target.files[0];
+if(!file)return;
+
+if(!file.type.startsWith('image/')){
+alert('فقط عکس انتخاب کنید.');
+e.target.value='';
+return;
+}
+
+if(file.size>2*1024*1024){
+alert('حجم عکس باید کمتر از ۲ مگابایت باشد.');
+e.target.value='';
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+$('reviewPreview').src=reader.result;
+$('reviewPreview').classList.remove('hidden');
+};
+
+reader.readAsDataURL(file);
+};
+
+// انتشار رضایت
+$('reviewForm').onsubmit=e=>{
+e.preventDefault();
+
+const file=$('reviewImage').files[0];
+if(!file)return;
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+try{
+const reviews=read(REVIEW_KEY);
+
+reviews.push({
+id:Date.now(),
+name:$('reviewName').value.trim(),
+text:$('reviewText').value.trim(),
+image:reader.result
+});
+
+save(REVIEW_KEY,reviews);
+
+$('reviewForm').reset();
+$('reviewPreview').classList.add('hidden');
+
+renderReviews();
+renderAdminReviews();
+
+alert('رضایت منتشر شد ✅');
+
+}catch(e){
+alert('فضای ذخیره مرورگر کافی نیست.');
+}
+};
+
+reader.readAsDataURL(file);
+};
+
+// شروع سایت
+renderReviews();
+
+</script>
+</body>
+</html>
